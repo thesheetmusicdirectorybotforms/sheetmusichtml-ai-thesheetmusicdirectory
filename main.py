@@ -17,7 +17,7 @@ scope = ["https://spreadsheets.google.com/feeds", "https://www.googleapis.com/au
 creds = ServiceAccountCredentials.from_json_keyfile_name("credentials.json", scope)
 client = gspread.authorize(creds)
 
-sheet = client.open_by_url("<YOUR_GOOGLE_SHEET_URL>").worksheet(SHEET_NAME)
+sheet = client.open_by_url("https://docs.google.com/spreadsheets/d/1UlNUMuLazcCFaVvVMVbET70tNKSqQ6W8laicOFjXSOc/edit?resourcekey=&gid=95460959#gid=95460959").worksheet(SHEET_NAME)
 rows = sheet.get_all_records()
 
 if not rows:
@@ -32,7 +32,7 @@ source_link = last.get("Source Link", "")
 tab_text = last.get("TabText", "")
 
 # --- OpenAI Call ---
-openai.api_key = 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
+openai.api_key = OPENAI_API_KEY
 
 prompt = f"""
 Generate a complete HTML page for my site thesheetmusicdirectory.github.io.
